@@ -1,1 +1,77 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>デュエマ デッキファインダー</title>
+<style>
+body {
+  margin:0;
+  background:linear-gradient(135deg,#16002d,#36005c,#10001d);
+  color:white;
+  font-family:sans-serif;
+  text-align:center;
+  padding:20px;
+}
+h1 { color:#ffd700; }
+.panel {
+  background:#260044;
+  border:2px solid #d6a500;
+  border-radius:15px;
+  padding:18px;
+  margin:15px 0;
+}
+button {
+  background:linear-gradient(90deg,#ffb000,#ff5500);
+  border:0;
+  border-radius:10px;
+  padding:15px 25px;
+  font-size:17px;
+  font-weight:bold;
+  color:#22002e;
+}
+input {
+  width:90%;
+  padding:12px;
+  font-size:18px;
+  border-radius:8px;
+}
+a { color:#ffd700; }
+</style>
+</head>
+<body>
+<h1>⚔ DUEL DECK FINDER ⚔</h1>
+<p>デュエマカードを読み取ってデッキを探そう！</p>
+
+<div class="panel">
+<h2>カード名を入力</h2>
+<input id="card" placeholder="カード名を入力">
+<br><br>
+<button onclick="search()">デッキを検索</button>
+</div>
+
+<div class="panel" id="results">
+検索結果がここに表示されます
+</div>
+
+<script>
+function search(){
+ const name=document.getElementById("card").value.trim();
+ if(!name){alert("カード名を入力してください");return;}
+
+ const q=encodeURIComponent(name);
+ const urls=[
+  ["デッキメーカー","https://www.google.com/search?q="+encodeURIComponent("site:deck-maker.com "+name)],
+  ["DM Vault","https://www.google.com/search?q="+encodeURIComponent("site:dmvault.ath.cx "+name)],
+  ["大会デッキ情報","https://www.google.com/search?q="+encodeURIComponent("デュエルマスターズ "+name+" 大会 デッキ")],
+  ["YouTube","https://www.youtube.com/results?search_query="+encodeURIComponent("デュエマ "+name+" デッキ")]
+ ];
+
+ document.getElementById("results").innerHTML=
+ "<h2>検索先</h2>"+
+ urls.map(x=>"<p><a target='_blank' rel='noopener' href='"+x[1]+"'>"+x[0]+"で検索する ↗</a></p>").join("");
+}
+</script>
+</body>
+</html>
